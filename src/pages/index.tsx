@@ -113,13 +113,17 @@ export default function Home() {
         />
       </Main>
       <Footer>
-        <Copyright>© 2022 Saad Quadri</Copyright>
+        <Copyright>
+          © 2026 Pavith Vickneswararajah · based on{' '}
+          <a href="https://github.com/saadq/resumake.io">resumake.io</a> by Saad
+          Quadri
+        </Copyright>
         <span>
           To build the PDF, your resume is sent to{' '}
           <a href={COMPILER_URL}>{COMPILER_URL.replace(/^https?:\/\//, '')}</a>.
         </span>
-        <a href="https://github.com/saadq/resumake">Source</a>
-        <a href="https://github.com/saadq/resumake/issues">Issues</a>
+        <a href="https://github.com/PavithV/resumake.io">Source</a>
+        <a href="https://github.com/PavithV/resumake.io/issues">Issues</a>
       </Footer>
     </Wrapper>
   )
