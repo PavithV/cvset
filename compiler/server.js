@@ -17,9 +17,11 @@ const path = require('path')
 const { execFile } = require('child_process')
 
 const PORT = Number(process.env.PORT) || 8080
+// Origins as copied from the address bar, e.g. "https://my-app.vercel.app/".
+// A "*" matches one part of a host name, e.g. "https://*.vercel.app".
 const ALLOWED_ORIGINS = (process.env.ALLOWED_ORIGINS || '*')
   .split(',')
-  .map((origin) => origin.trim())
+  .map((origin) => origin.trim().replace(/\/+$/, '').toLowerCase())
   .filter(Boolean)
 const RATE_LIMIT_PER_MINUTE = Number(process.env.RATE_LIMIT_PER_MINUTE) || 20
 const COMPILE_TIMEOUT_MS = Number(process.env.COMPILE_TIMEOUT_MS) || 90000
@@ -180,13 +182,25 @@ async function compile({ compiler, main, files }) {
   }
 }
 
+function isAllowedOrigin(origin) {
+  return ALLOWED_ORIGINS.some((allowed) => {
+    const pattern = allowed
+      .split('*')
+      .map((part) => part.replace(/[.+?^${}()|[\]\\]/g, '\\$&'))
+      .join('[a-z0-9-]*')
+    return new RegExp(`^${pattern}$`).test(origin.toLowerCase())
+  })
+}
+
 function setCorsHeaders(req, res) {
   const origin = req.headers.origin
   if (ALLOWED_ORIGINS.includes('*')) {
     res.setHeader('Access-Control-Allow-Origin', '*')
-  } else if (origin && ALLOWED_ORIGINS.includes(origin)) {
+  } else if (origin && isAllowedOrigin(origin)) {
     res.setHeader('Access-Control-Allow-Origin', origin)
     res.setHeader('Vary', 'Origin')
+  } else if (origin) {
+    console.warn(`Blocked request from origin ${origin} (see ALLOWED_ORIGINS)`)
   }
   res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS')
   res.setHeader('Access-Control-Allow-Headers', 'Content-Type')

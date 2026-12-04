@@ -94,7 +94,7 @@ docker run -p 8080:8080 resumake-latex
 | Variable                | Default | What it does                                   |
 | ----------------------- | ------- | ---------------------------------------------- |
 | `PORT`                  | `8080`  | Port the server listens on                     |
-| `ALLOWED_ORIGINS`       | `*`     | Comma-separated origins allowed by CORS        |
+| `ALLOWED_ORIGINS`       | `*`     | Comma-separated origins allowed by CORS (`*` matches one part of a host name, e.g. `https://*.vercel.app`) |
 | `RATE_LIMIT_PER_MINUTE` | `20`    | Builds allowed per client IP and minute        |
 | `COMPILE_TIMEOUT_MS`    | `90000` | Maximum time for one LaTeX run                 |
 
