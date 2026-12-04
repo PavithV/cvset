@@ -281,7 +281,8 @@ const generator: Generator = {
       }
 
       \\newcommand{\\job}[4]{
-        \\textbf{#1} \\hfill #2 \\hfill \\textit{#3} \\hfill \\textit{#4}
+        \\textbf{#1} \\hfill #2\\\\
+        \\textit{#3} \\hfill \\textit{#4}
       }
 
       \\newcommand{\\skill}[2]{

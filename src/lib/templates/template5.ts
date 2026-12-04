@@ -162,12 +162,12 @@ const generator: Omit<Generator, 'resumeHeader'> = {
 
     return source`
       \\section{${heading || 'SKILLS'}}
-      \\begin{tabular}{@{}ll}
+      \\begin{tabularx}{\\linewidth}{@{}l>{\\raggedright\\arraybackslash}X@{}}
       ${skills.map((skill) => {
         const { name, keywords = [] } = skill
         return `\\textbf{${name || ''}}: & ${keywords.join(', ') || ''}\\\\`
       })}
-      \\end{tabular}
+      \\end{tabularx}
     `
   },
 
@@ -241,6 +241,7 @@ function template5(values: FormValues) {
     \\documentclass[line,margin]{res}
     \\usepackage[none]{hyphenat}
     \\usepackage{textcomp}
+    \\usepackage{tabularx}
     \\usepackage[utf8]{inputenc}
     \\usepackage[T1]{fontenc}
     \\usepackage[hidelinks]{hyperref}

@@ -160,24 +160,20 @@ const generator: Generator = {
 
     return source`
       \\cvsection{${heading || 'Skills'}}
-      \\begin{cventries}
-      \\cventry
-      {}
-      {\\def\\arraystretch{1.15}{\\begin{tabular}{ l l }
+      \\vspace{1mm}
+      {\\def\\arraystretch{1.15}
+      \\begin{tabularx}{\\textwidth}{@{}l>{\\raggedright\\arraybackslash}X@{}}
       ${skills.map((skill) => {
         const { name, keywords = [] } = skill
-        const nameLine = name ? `${name}: ` : ''
-        const detailsLine = `{\\skill{ ${keywords.join(', ') || ''}}}`
+        const nameLine = name ? `\\skilltypestyle{${name}:}` : ''
+        // Without \\leavevmode, \\color in the style starts the cell on a new line
+        const detailsLine = `\\leavevmode\\skillsetstyle{${keywords.join(
+          ', '
+        )}}`
 
         return `${nameLine} & ${detailsLine} \\\\`
       })}
-      \\end{tabular}}}
-      {}
-      {}
-      {}
-      \\end{cventries}
-
-      \\vspace{-7mm}
+      \\end{tabularx}}
     `
   },
 
@@ -191,6 +187,7 @@ const generator: Generator = {
       \\begin{cventries}
       ${projects.map((project) => {
         const { name, description, keywords = [], url } = project
+        // A URL is too long for the narrow date column, so it goes below
         const urlLine = url ? `\\href{${url}}{${url}}` : ''
 
         return stripIndent`
@@ -198,10 +195,10 @@ const generator: Generator = {
             {${description || ''}}
             {${name || ''}}
             {${keywords.join(', ') || ''}}
-            {${urlLine}}
             {}
+            {${urlLine}}
 
-          \\vspace{-5mm}
+          ${url ? '' : '\\vspace{-5mm}'}
         `
       })}
       \\end{cventries}
@@ -255,6 +252,7 @@ const generator: Generator = {
     %%% Themes: Awesome-CV
     \\documentclass[]{awesome-cv}
     \\usepackage{textcomp}
+    \\usepackage{tabularx}
     %%% Override a directory location for fonts(default: 'fonts/')
     \\fontdir[fonts/]
 

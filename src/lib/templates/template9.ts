@@ -145,14 +145,21 @@ const generator: Generator = {
       return ''
     }
 
+    // Widen the name column to fit the longest name, but not below its default
+    const longestName = skills
+      .map((skill) => skill.name || '')
+      .reduce((a, b) => (b.length > a.length ? b : a), '8888888888')
+
     return source`
       %%% Skills
       %%% ------------------------------------------------------------
       \\NewPart{${heading || 'Skills'}}{}
+      {\\settowidth{\\spacebox}{\\textit{${longestName}}}
       ${skills.map((skill) => {
         const { name, keywords = [] } = skill
         return `\\SkillsEntry{${name || ''}}{${keywords.join(', ')}}`
       })}
+      }
     `
   },
 
@@ -279,7 +286,7 @@ const generator: Generator = {
       \\newcommand{\\EducationEntry}[4]{
           \\noindent \\textbf{#1} \\hfill      % Study
           \\colorbox{Black}{
-            \\parbox{8.5em}{
+            \\parbox{9em}{
             \\hfill\\color{White}#2}} \\par  % Duration
           \\noindent \\textit{#3} \\par        % School
           \\noindent\\hangindent=2em\\hangafter=0 \\small #4 % Description
@@ -295,12 +302,12 @@ const generator: Generator = {
           \\normalsize \\par}
 
       \\newcommand{\\ProjectEntry}[4]{         % Similar to \\EducationEntry
-          \\noindent \\textbf{#1} \\noindent \\textit{#3} \\hfill {#2} \\par
+          \\noindent \\textbf{#1} \\noindent \\textit{#3} \\hfill\\penalty50\\hspace*{\\fill}{#2} \\par
           \\noindent \\small #4 % Description
           \\normalsize \\par}
 
       \\newcommand{\\AwardEntry}[4]{         % Similar to \\EducationEntry
-          \\noindent \\textbf{#1} \\noindent \\textit{#3} \\hfill {#2} \\par
+          \\noindent \\textbf{#1} \\noindent \\textit{#3} \\hfill\\penalty50\\hspace*{\\fill}{#2} \\par
           \\noindent \\small #4 % Description
           \\normalsize \\par}
     `

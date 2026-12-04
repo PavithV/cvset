@@ -67,7 +67,8 @@ const templates: {
   5: {
     render: template5,
     opts: {
-      cmd: 'xelatex',
+      // With xelatex the T1-encoded Type 1 fonts turn ß into SS and drop „ “
+      cmd: 'pdflatex',
       inputs: [
         '/templates/template5/helvetica.sty',
         '/templates/template5/res.cls'

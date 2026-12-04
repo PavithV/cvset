@@ -124,7 +124,8 @@ const generator: Generator = {
       \\section{${heading || 'Skills'}}
       ${skills.map((skill) => {
         const { name, keywords = [] } = skill
-        return `\\cvitem{${name || ''}}{${keywords.join(', ')}}`
+        // \\hspace{0pt} lets TeX hyphenate a long first word in the narrow column
+        return `\\cvitem{\\hspace{0pt}${name || ''}}{${keywords.join(', ')}}`
       })}
     `
   },
