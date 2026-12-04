@@ -8,6 +8,7 @@ import { Logo } from '../components/core/Logo'
 import { PrimaryButton, Button } from '../components/core/Button'
 import { colors } from '../theme'
 import { parseResume } from '../lib/sanitize'
+import { COMPILER_URL } from '../lib/latex'
 
 const Wrapper = styled.div`
   height: 100vh;
@@ -115,7 +116,7 @@ export default function Home() {
         <Copyright>© 2022 Saad Quadri</Copyright>
         <span>
           To build the PDF, your resume is sent to{' '}
-          <a href="https://latex.ytotech.com">latex.ytotech.com</a>.
+          <a href={COMPILER_URL}>{COMPILER_URL.replace(/^https?:\/\//, '')}</a>.
         </span>
         <a href="https://github.com/saadq/resumake">Source</a>
         <a href="https://github.com/saadq/resumake/issues">Issues</a>

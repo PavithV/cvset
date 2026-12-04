@@ -1,0 +1,19 @@
+# Render Blueprint for the LaTeX compile server in compiler/.
+# The resumake.io app itself is deployed separately (e.g. on Vercel).
+services:
+  - type: web
+    name: resumake-latex
+    runtime: docker
+    plan: free
+    rootDir: compiler
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    envVars:
+      # Render routes traffic to port 10000 by default
+      - key: PORT
+        value: 10000
+      # Comma-separated origins allowed to call the server, e.g.
+      # https://your-app.vercel.app (default: any origin)
+      - key: ALLOWED_ORIGINS
+        sync: false

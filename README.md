@@ -73,9 +73,34 @@ Then open [http://localhost:3000](http://localhost:3000).
 | `npm run lint`         | Lint the code                    |
 | `npm run format`       | Format the code with Prettier    |
 
+## 🖨️ Self-hosting the LaTeX compiler
+
+By default the PDF is built by [latex.ytotech.com](https://latex.ytotech.com), which has a fair-use quota. [`compiler/`](compiler) contains a small compile server with the same API that you can host yourself, for example on Render's free plan:
+
+1. In Render, choose **New → Blueprint** and select this repository. It picks up [`render.yaml`](render.yaml) and builds the Docker image from `compiler/`.
+2. Optionally set `ALLOWED_ORIGINS` to your app's URL (e.g. `https://your-app.vercel.app`) so only your app can call the server.
+3. In Vercel (or `.env.local`), set `NEXT_PUBLIC_LATEX_COMPILER_URL` to the server's URL (e.g. `https://resumake-latex.onrender.com`) and redeploy.
+
+Free Render services sleep after 15 minutes without requests, and waking up takes about a minute. The app pings the server as soon as it loads, so it is usually awake by the time you press <kbd>Make</kbd>.
+
+To run it locally instead:
+
+```bash
+docker build -t resumake-latex compiler
+docker run -p 8080:8080 resumake-latex
+# then start the app with NEXT_PUBLIC_LATEX_COMPILER_URL=http://localhost:8080
+```
+
+| Variable                | Default | What it does                                   |
+| ----------------------- | ------- | ---------------------------------------------- |
+| `PORT`                  | `8080`  | Port the server listens on                     |
+| `ALLOWED_ORIGINS`       | `*`     | Comma-separated origins allowed by CORS        |
+| `RATE_LIMIT_PER_MINUTE` | `20`    | Builds allowed per client IP and minute        |
+| `COMPILE_TIMEOUT_MS`    | `90000` | Maximum time for one LaTeX run                 |
+
 ## 🔒 Privacy
 
-Your resume is stored only in your browser. To build the PDF, the generated LaTeX (including your personal data) is sent to the third-party service [latex.ytotech.com](https://latex.ytotech.com).
+Your resume is stored only in your browser. To build the PDF, the generated LaTeX (including your personal data) is sent to the LaTeX compile server: by default the third-party service [latex.ytotech.com](https://latex.ytotech.com), or your own server if you set `NEXT_PUBLIC_LATEX_COMPILER_URL`.
 
 ## 🙏 Credits
 

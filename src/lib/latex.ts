@@ -1,6 +1,21 @@
 import { LaTeXOpts } from '../types'
 
-const COMPILE_URL = 'https://latex.ytotech.com/builds/sync'
+// A self-hosted compile server (see compiler/), or latex.ytotech.com
+const CUSTOM_COMPILER_URL = process.env.NEXT_PUBLIC_LATEX_COMPILER_URL?.replace(
+  /\/+$/,
+  ''
+)
+export const COMPILER_URL = CUSTOM_COMPILER_URL || 'https://latex.ytotech.com'
+
+/**
+ * Free hosting tiers put the compile server to sleep when idle and take about
+ * a minute to wake it, so start waking it as soon as the app loads.
+ */
+export function wakeCompiler() {
+  if (CUSTOM_COMPILER_URL) {
+    fetch(`${CUSTOM_COMPILER_URL}/health`).catch(() => {})
+  }
+}
 
 export default async function latex(texDoc: string, opts: LaTeXOpts) {
   const files = [
@@ -14,7 +29,7 @@ export default async function latex(texDoc: string, opts: LaTeXOpts) {
     }))
   )
 
-  const res = await fetch(COMPILE_URL, {
+  const res = await fetch(`${COMPILER_URL}/builds/sync`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({
