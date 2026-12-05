@@ -1,6 +1,6 @@
 import { useCallback, useEffect } from 'react'
 import { useRouter } from 'next/router'
-import { FormProvider, useForm } from 'react-hook-form'
+import { useFormContext } from 'react-hook-form'
 import { useAtom } from 'jotai'
 import styled from 'styled-components'
 
@@ -28,7 +28,7 @@ const StyledForm = styled.form`
   overflow: auto;
 `
 
-const initialFormValues: FormValues = {
+export const initialFormValues: FormValues = {
   headings: {},
   sections: DEFAULT_SECTIONS,
   selectedTemplate: 1
@@ -39,7 +39,9 @@ export function Form() {
   const { section: currSection = 'basics' } = router.query
 
   const [, setResume] = useAtom(resumeAtom)
-  const formContext = useForm<FormValues>({ defaultValues: initialFormValues })
+  // The form state is provided by the generator page, so the sidebar can
+  // change the section order as well
+  const formContext = useFormContext<FormValues>()
 
   // TODO: move this to a custom react hook
   useEffect(() => {
@@ -72,19 +74,17 @@ export function Form() {
   }, [formContext, setResume])
 
   return (
-    <FormProvider {...formContext}>
-      <StyledForm
-        id="resume-form"
-        onSubmit={formContext.handleSubmit(handleFormSubmit)}
-      >
-        {currSection === 'templates' && <TemplatesSection />}
-        {currSection === 'basics' && <ProfileSection />}
-        {currSection === 'education' && <EducationSection />}
-        {currSection === 'work' && <WorkSection />}
-        {currSection === 'skills' && <SkillsSection />}
-        {currSection === 'awards' && <AwardSection />}
-        {currSection === 'projects' && <ProjectsSection />}
-      </StyledForm>
-    </FormProvider>
+    <StyledForm
+      id="resume-form"
+      onSubmit={formContext.handleSubmit(handleFormSubmit)}
+    >
+      {currSection === 'templates' && <TemplatesSection />}
+      {currSection === 'basics' && <ProfileSection />}
+      {currSection === 'education' && <EducationSection />}
+      {currSection === 'work' && <WorkSection />}
+      {currSection === 'skills' && <SkillsSection />}
+      {currSection === 'awards' && <AwardSection />}
+      {currSection === 'projects' && <ProjectsSection />}
+    </StyledForm>
   )
 }

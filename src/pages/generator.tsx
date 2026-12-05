@@ -1,10 +1,12 @@
 import dynamic from 'next/dynamic'
 import Head from 'next/head'
+import { FormProvider, useForm } from 'react-hook-form'
 import styled from 'styled-components'
 
-import { Form } from '../components/generator/Form'
+import { Form, initialFormValues } from '../components/generator/Form'
 import { Header } from '../components/generator/Header'
 import { Sidebar } from '../components/generator/Sidebar'
+import { FormValues } from '../types'
 
 const Preview = dynamic(
   async () => (await import('../components/generator/Preview')).Preview,
@@ -22,6 +24,8 @@ const Main = styled.main`
 `
 
 export default function GeneratorPage() {
+  const formContext = useForm<FormValues>({ defaultValues: initialFormValues })
+
   return (
     <Main>
       <Head>
@@ -30,8 +34,10 @@ export default function GeneratorPage() {
         <meta name="robots" content="noindex, follow" />
       </Head>
       <Header />
-      <Sidebar />
-      <Form />
+      <FormProvider {...formContext}>
+        <Sidebar />
+        <Form />
+      </FormProvider>
       <Preview />
     </Main>
   )

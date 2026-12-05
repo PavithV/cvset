@@ -12,7 +12,8 @@ Die App heißt jetzt **CVset**: Logo, Seitentitel, README, ZIP-README und `packa
 - `src/lib/templates/template1.ts` … `template9.ts`: erzeugen den LaTeX-Code, `index.ts` wählt Template + Compiler (`pdflatex`/`xelatex`) und die mitzuschickenden Dateien aus `public/templates/templateN/`.
 - `src/lib/sanitize.ts`: `normalizeResume` (Defaults, Migration `work[].company` → `name`), `parseResume` (Import), `sanitize` (escaped `& % $ # _ { } ~ ^ \` in allen Nutzertexten, entfernt leere Einträge). Wird in `getTemplateData` aufgerufen, gilt also für alle Templates.
 - `src/lib/latex.ts`: schickt `.tex` + Ressourcen (Base64) an `${COMPILER_URL}/builds/sync`, weckt den Server beim Laden (`wakeCompiler`, aufgerufen in `src/pages/_app.tsx`).
-- `src/lib/templates/templates.test.ts`: `npm test` (node:test + tsx), 27 Tests.
+- `src/lib/templates/templates.test.ts` und `src/lib/sectionOrder.test.ts`: `npm test` (node:test + tsx), 55 Tests.
+- **Reihenfolge der Abschnitte**: ↑/↓ in der Sidebar (`Sidebar.tsx`, Logik in `src/lib/sectionOrder.ts`) ändern `values.sections`, dem `renderSections` folgt. Das Profil (Kopf) bleibt oben, unbekannte Einträge aus Importen bleiben an ihrer Stelle. Dafür hält jetzt `src/pages/generator.tsx` das `useForm` und den `FormProvider` um Sidebar und Formular; `Form/index.tsx` nutzt `useFormContext`. Pfeile am Rand sind `aria-disabled` statt `disabled`, damit der Tastatur-Fokus beim Verschieben auf dem Pfeil bleibt.
 - `compiler/`: eigener LaTeX-Compile-Server (Node ohne Dependencies + Dockerfile mit Debian-TeX-Live). Gleiche API wie latex-on-http (latex.ytotech.com).
 - `AUDIT.md`: früheres Audit, alles erledigt außer Punkt 13.
 

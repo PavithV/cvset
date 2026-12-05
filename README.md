@@ -31,7 +31,7 @@ Pick a template, fill in your details, press <kbd>Make</kbd> and get a polished 
 - 📥 **Import** an existing resume from a [JSON Resume](https://jsonresume.org) file
 - 📤 **Export** as PDF, LaTeX source (`.zip`) or JSON
 - 💾 **Autosave**: your data stays in your browser between sessions
-- 🧩 **Flexible sections**: profile, education, work, skills, projects and awards, each with custom headings
+- 🧩 **Flexible sections**: profile, education, work, skills, projects and awards, each with custom headings, in the order you choose (↑/↓ in the sidebar)
 
 ## 🖼️ Templates
 
