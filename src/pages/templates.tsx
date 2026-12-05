@@ -1,4 +1,5 @@
 import Head from 'next/head'
+import Image from 'next/image'
 import Link from 'next/link'
 import styled from 'styled-components'
 import { lighten } from 'polished'
@@ -6,11 +7,10 @@ import { lighten } from 'polished'
 import { Logo } from '../components/core/Logo'
 import { PrimaryButton } from '../components/core/Button'
 import { colors } from '../theme'
-import { TEMPLATE_IDS } from '../lib/templates'
+import { TEMPLATE_IDS, TEMPLATE_NAMES } from '../lib/templates'
 
 const SITE_URL = 'https://pavith.runs-on.dev/templates'
-const DESCRIPTION =
-  'Preview the LaTeX resume templates in CVset. Pick one, fill in your details and download your resume as a PDF.'
+const DESCRIPTION = `Preview ${TEMPLATE_IDS.length} free LaTeX resume templates, including Awesome-CV, Deedy and moderncv. Fill in your details in the browser and download a PDF. No sign-up.`
 
 const Main = styled.main`
   max-width: 1100px;
@@ -57,6 +57,9 @@ export default function TemplatesPage() {
         <meta property="og:description" content={DESCRIPTION} />
         <meta property="og:url" content={SITE_URL} />
         <meta property="og:image" content="https://pavith.runs-on.dev/og.png" />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta name="twitter:card" content="summary_large_image" />
       </Head>
       <Link href="/" aria-label="CVset home">
         <Logo scale={0.7} />
@@ -66,18 +69,24 @@ export default function TemplatesPage() {
         Every template is typeset with LaTeX and downloads as a PDF. You can
         switch templates at any time in the editor without retyping anything.
       </p>
+      <p>
+        They include LaTeX versions of popular resumes such as Awesome-CV,
+        Deedy, moderncv and McDowell CV, and of the JSON Resume themes Pro,
+        Harvard Classic and Jake Technical.
+      </p>
       <Grid>
         {TEMPLATE_IDS.map((id, i) => (
           <li key={id}>
-            <img
+            <Image
               src={`/templates/previews/${id}.png`}
-              alt={`Preview of LaTeX resume template ${id}`}
+              alt={`${TEMPLATE_NAMES[id]} LaTeX resume template preview`}
               width={1700}
               height={2200}
-              // first row is above the fold
-              loading={i < 4 ? 'eager' : 'lazy'}
+              sizes="(max-width: 520px) 100vw, 260px"
+              // LCP element on mobile
+              priority={i === 0}
             />
-            <div>Template {id}</div>
+            <div>{TEMPLATE_NAMES[id]}</div>
           </li>
         ))}
       </Grid>

@@ -2,7 +2,7 @@ import { useFormContext, Controller } from 'react-hook-form'
 import styled from 'styled-components'
 
 import { FormSection } from './FormSection'
-import { TEMPLATE_IDS } from '../../../../lib/templates'
+import { TEMPLATE_IDS, TEMPLATE_NAMES } from '../../../../lib/templates'
 import { colors } from '../../../../theme'
 
 import { FormValues } from '../../../../types'
@@ -70,10 +70,10 @@ export function TemplatesSection() {
                 />
                 <img
                   src={`/templates/previews/${templateId}.png`}
-                  alt={`Template ${templateId}`}
+                  alt={`${TEMPLATE_NAMES[templateId]} template`}
                   loading="lazy"
                 />
-                Template {templateId}
+                {TEMPLATE_NAMES[templateId]}
               </Card>
             ))}
           </Grid>

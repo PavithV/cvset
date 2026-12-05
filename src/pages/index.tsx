@@ -10,6 +10,7 @@ import { PrimaryButton, Button } from '../components/core/Button'
 import { colors } from '../theme'
 import { parseResume } from '../lib/sanitize'
 import { COMPILER_URL } from '../lib/latex'
+import { TEMPLATE_IDS } from '../lib/templates'
 
 const Wrapper = styled.div`
   min-height: 100vh;
@@ -35,7 +36,7 @@ const Footer = styled.footer`
   align-items: center;
   gap: 2em;
   font-size: 0.8em;
-  color: ${lighten(0.3, colors.background)};
+  color: ${lighten(0.45, colors.background)};
 
   @media screen and (max-width: 850px) {
     padding: 15px;
@@ -44,8 +45,11 @@ const Footer = styled.footer`
   }
 
   a {
+    // 24px-tall touch targets on mobile
+    display: inline-block;
+    padding: 6px 0;
     text-decoration: none;
-    color: ${lighten(0.3, colors.background)};
+    color: ${lighten(0.45, colors.background)};
     &:hover {
       text-decoration: underline;
     }
@@ -74,6 +78,27 @@ const Intro = styled.p`
   color: ${lighten(0.55, colors.background)};
 `
 
+const Facts = styled.ul`
+  max-width: 34em;
+  margin: 2em 1em 0;
+  padding-left: 1.2em;
+  line-height: 1.5;
+  color: ${lighten(0.55, colors.background)};
+
+  li {
+    margin-bottom: 0.5em;
+  }
+
+  strong {
+    color: ${colors.foreground};
+    font-weight: 500;
+  }
+
+  a {
+    color: ${colors.primary};
+  }
+`
+
 const SITE_URL = 'https://pavith.runs-on.dev/'
 const DESCRIPTION =
   'Build a clean, LaTeX-typeset resume in your browser and download it as a PDF. Pick a template, fill in your details, import or export JSON Resume.'
@@ -88,7 +113,8 @@ const jsonLd = {
   description: DESCRIPTION,
   author: { '@type': 'Person', name: 'Pavith Vickneswararajah' },
   isBasedOn: 'https://github.com/saadq/resumake.io',
-  codeRepository: 'https://github.com/PavithV/cvset'
+  codeRepository: 'https://github.com/PavithV/cvset',
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }
 }
 
 const HiddenInput = styled.input`
@@ -183,6 +209,27 @@ export default function Home() {
           accept="application/json"
           onChange={handleFileUpload}
         />
+        <Facts>
+          <li>
+            <strong>Free, no sign-up.</strong> There are no accounts. Your
+            draft is saved in this browser only.
+          </li>
+          <li>
+            <strong>{TEMPLATE_IDS.length} LaTeX templates</strong>, including
+            Awesome-CV, Deedy, moderncv and Jake Technical. Switch at any time
+            without retyping.{' '}
+            <Link href="/templates">See all templates</Link>.
+          </li>
+          <li>
+            <strong>Text-based PDF.</strong> LaTeX typesets the resume, so the
+            PDF has real, selectable text, not an image.
+          </li>
+          <li>
+            <strong>JSON Resume in and out.</strong> Import an existing
+            resume.json or export yours. You can also download the LaTeX
+            source.
+          </li>
+        </Facts>
       </Main>
       <Footer>
         <Copyright>

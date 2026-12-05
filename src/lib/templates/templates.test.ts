@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import getTemplateData, { TEMPLATE_IDS } from '.'
+import getTemplateData, { TEMPLATE_IDS, TEMPLATE_NAMES } from '.'
 import { DEFAULT_SECTIONS, normalizeResume } from '../sanitize'
 import { FormValues } from '../../types'
 
@@ -132,4 +132,10 @@ test('resumes without basics or location stay as they are', () => {
   assert.equal(normalizeResume({}).basics, undefined)
   const basics = { name: 'Ada', location: { countryCode: 'GB' } }
   assert.deepEqual(normalizeResume({ basics }).basics, basics)
+})
+
+test('every template has a display name', () => {
+  for (const id of TEMPLATE_IDS) {
+    assert.ok(TEMPLATE_NAMES[id], `template ${id} has no name`)
+  }
 })

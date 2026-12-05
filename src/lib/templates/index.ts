@@ -161,6 +161,22 @@ const templates: {
 
 export const TEMPLATE_IDS = Object.keys(templates).map(Number)
 
+// Known origins (document class or JSON Resume theme) where there is one; the rest describe the look
+export const TEMPLATE_NAMES: { [id: number]: string } = {
+  1: 'Small Caps',
+  2: 'Awesome-CV',
+  3: 'Boxed Headings',
+  4: 'Deedy',
+  5: 'Res',
+  6: 'Centered Caps',
+  7: 'moderncv',
+  8: 'McDowell CV',
+  9: 'Ruled Sections',
+  10: 'Pro',
+  11: 'Harvard Classic',
+  12: 'Jake Technical'
+}
+
 /**
  * Generates the LaTeX document based on the selected template
  * as well as the necessary options needed for it to create a pdf.
