@@ -88,7 +88,7 @@ const jsonLd = {
   description: DESCRIPTION,
   author: { '@type': 'Person', name: 'Pavith Vickneswararajah' },
   isBasedOn: 'https://github.com/saadq/resumake.io',
-  codeRepository: 'https://github.com/PavithV/resumake.io'
+  codeRepository: 'https://github.com/PavithV/cvset'
 }
 
 const HiddenInput = styled.input`
@@ -186,8 +186,8 @@ export default function Home() {
           <a href={COMPILER_URL}>{COMPILER_URL.replace(/^https?:\/\//, '')}</a>.
         </span>
         <Link href="/templates">Templates</Link>
-        <a href="https://github.com/PavithV/resumake.io">Source</a>
-        <a href="https://github.com/PavithV/resumake.io/issues">Issues</a>
+        <a href="https://github.com/PavithV/cvset">Source</a>
+        <a href="https://github.com/PavithV/cvset/issues">Issues</a>
       </Footer>
     </Wrapper>
   )

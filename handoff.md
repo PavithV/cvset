@@ -6,7 +6,7 @@ Stand: 2026-12-05, letzter Commit auf `main`: `54d1106` („Point the landing pa
 
 Fork von [saadq/resumake.io](https://github.com/saadq/resumake.io): Next.js-App (React, TypeScript, styled-components, react-hook-form, jotai), die aus einem Formular bzw. einer JSON-Resume-Datei ein LaTeX-Dokument erzeugt und daraus über einen LaTeX-Compile-Server ein PDF baut. 9 Templates.
 
-Die App heißt jetzt **CVset**: Logo, Seitentitel, README, ZIP-README und `package.json`. Das Logo verwendet die Schrift Outfit (Medium) als SVG-Pfade, im gleichen Stil wie vorher. Unverändert bleiben bewusst der Hinweis „based on resumake.io by Saad Quadri“, das GitHub-Repo `PavithV/resumake.io` und der Render-Dienst `resumake-latex`, damit dessen URL gleich bleibt.
+Die App heißt jetzt **CVset**: Logo, Seitentitel, README, ZIP-README und `package.json`. Das Logo verwendet die Schrift Outfit (Medium) als SVG-Pfade, im gleichen Stil wie vorher. Unverändert bleiben bewusst der Hinweis „based on resumake.io by Saad Quadri“ und der Render-Dienst `resumake-latex`, damit dessen URL gleich bleibt. Das GitHub-Repo heißt jetzt `PavithV/cvset`.
 
 - `src/lib/templates/template1.ts` … `template9.ts`: erzeugen den LaTeX-Code, `index.ts` wählt Template + Compiler (`pdflatex`/`xelatex`) und die mitzuschickenden Dateien aus `public/templates/templateN/`.
 - `src/lib/sanitize.ts`: `normalizeResume` (Defaults, Migration `work[].company` → `name`), `parseResume` (Import), `sanitize` (escaped `& % $ # _ { } ~ ^ \` in allen Nutzertexten, entfernt leere Einträge). Wird in `getTemplateData` aufgerufen, gilt also für alle Templates.
@@ -59,8 +59,8 @@ Die App heißt jetzt **CVset**: Logo, Seitentitel, README, ZIP-README und `packa
 
 ```bash
 dockerd > /tmp/dockerd.log 2>&1 &   # in der Cloud-Session ist der Daemon nicht gestartet
-docker build -t resumake-latex compiler
-docker run -d --rm --name latex -p 8080:8080 --cpus 0.1 --memory 512m resumake-latex   # Render-Free-Limits
+docker build -t cvset-latex compiler
+docker run -d --rm --name latex -p 8080:8080 --cpus 0.1 --memory 512m cvset-latex   # Render-Free-Limits
 curl localhost:8080/health
 ```
 

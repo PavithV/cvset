@@ -8,7 +8,7 @@ Pick a template, fill in your details, press <kbd>Make</kbd> and get a polished 
 
 **[Try it live → pavith.runs-on.dev](https://pavith.runs-on.dev/)**
 
-[![CI](https://github.com/PavithV/resumake.io/actions/workflows/ci.yaml/badge.svg)](https://github.com/PavithV/resumake.io/actions/workflows/ci.yaml)
+[![CI](https://github.com/PavithV/cvset/actions/workflows/ci.yaml/badge.svg)](https://github.com/PavithV/cvset/actions/workflows/ci.yaml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 ![Next.js](https://img.shields.io/badge/Next.js-000000?style=for-the-badge&logo=nextdotjs&logoColor=white)
@@ -58,8 +58,8 @@ Pick a template, fill in your details, press <kbd>Make</kbd> and get a polished 
 Requires **Node.js 20** or newer.
 
 ```bash
-git clone https://github.com/PavithV/resumake.io.git
-cd resumake.io
+git clone https://github.com/PavithV/cvset.git
+cd cvset
 npm install
 npm run dev
 ```
