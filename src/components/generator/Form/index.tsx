@@ -43,18 +43,22 @@ export function Form() {
   // change the section order as well
   const formContext = useFormContext<FormValues>()
 
+  // useFormContext returns a new object on every render, so depend on its
+  // stable methods: depending on the object re-ran reset() on each render
+  const { reset, watch } = formContext
+
   // TODO: move this to a custom react hook
   useEffect(() => {
     const lastSession = localStorage.getItem('jsonResume')
     const jsonResume = lastSession && parseResume(lastSession)
     if (jsonResume) {
-      formContext.reset(jsonResume)
+      reset(jsonResume)
     }
-    const subscription = formContext.watch((data) => {
+    const subscription = watch((data) => {
       localStorage.setItem('jsonResume', JSON.stringify(data))
     })
     return () => subscription.unsubscribe()
-  }, [formContext])
+  }, [reset, watch])
 
   const handleFormSubmit = useCallback(async () => {
     const formValues = formContext.getValues()
