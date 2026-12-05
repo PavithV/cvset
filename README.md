@@ -26,7 +26,7 @@ Pick a template, fill in your details, press <kbd>Make</kbd> and get a polished 
 
 ## ✨ Features
 
-- 🎨 **9 LaTeX templates**: switch at any time and see how your resume looks in each design
+- 🎨 **12 LaTeX templates**: switch at any time and see how your resume looks in each design
 - 👀 **Live PDF preview** right next to the form
 - 📥 **Import** an existing resume from a [JSON Resume](https://jsonresume.org) file
 - 📤 **Export** as PDF, LaTeX source (`.zip`) or JSON
@@ -50,6 +50,11 @@ Pick a template, fill in your details, press <kbd>Make</kbd> and get a polished 
     <td align="center"><img src="public/templates/previews/7.png" width="250" alt="Template 7"><br>Template 7</td>
     <td align="center"><img src="public/templates/previews/8.png" width="250" alt="Template 8"><br>Template 8</td>
     <td align="center"><img src="public/templates/previews/9.png" width="250" alt="Template 9"><br>Template 9</td>
+  </tr>
+  <tr>
+    <td align="center"><img src="public/templates/previews/10.png" width="250" alt="Template 10"><br>Template 10</td>
+    <td align="center"><img src="public/templates/previews/11.png" width="250" alt="Template 11"><br>Template 11</td>
+    <td align="center"><img src="public/templates/previews/12.png" width="250" alt="Template 12"><br>Template 12</td>
   </tr>
 </table>
 
@@ -118,6 +123,8 @@ Many thanks to the creators of the LaTeX templates used in this project:
 - [Ratul Saha](https://github.com/RatulSaha)
 - [Daniil Belyakov](https://github.com/dnl-blkv)
 - [Frits Wenneker](https://www.overleaf.com/latex/templates/your-new-cv/xqzhcmqkqrtw)
+
+Templates 10–12 are LaTeX adaptations of the [JSON Resume](https://jsonresume.org) themes [Pro](https://jsonresume.org/themes/pro), [Harvard Classic](https://jsonresume.org/themes/harvard-classic) and [Jake Technical](https://jsonresume.org/themes/jake-technical) by the JSON Resume contributors (MIT). They use the fonts [Source Serif 4](https://github.com/adobe-fonts/source-serif), [Libre Baskerville](https://github.com/impallari/Libre-Baskerville), [Libre Franklin](https://github.com/impallari/Libre-Franklin) (all SIL Open Font License) and [TeX Gyre Heros](https://www.gust.org.pl/projects/e-foundry/tex-gyre) (GUST Font License). See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 ## 📝 License
 

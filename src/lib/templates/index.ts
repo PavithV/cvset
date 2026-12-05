@@ -7,6 +7,9 @@ import template6 from './template6'
 import template7 from './template7'
 import template8 from './template8'
 import template9 from './template9'
+import template10 from './template10'
+import template11 from './template11'
+import template12 from './template12'
 import { FormValues, LaTeXOpts, TemplateData } from '../../types'
 import { sanitize } from '../sanitize'
 
@@ -118,7 +121,42 @@ const templates: {
     render: template8,
     opts: { cmd: 'xelatex', inputs: ['/templates/template8/mcdowellcv.cls'] }
   },
-  9: { render: template9, opts: { cmd: 'pdflatex' } }
+  9: { render: template9, opts: { cmd: 'pdflatex' } },
+  10: {
+    render: template10,
+    opts: {
+      cmd: 'xelatex',
+      fonts: [
+        '/templates/template10/fonts/SourceSerif4-Regular.otf',
+        '/templates/template10/fonts/SourceSerif4-Semibold.otf',
+        '/templates/template10/fonts/SourceSerif4-It.otf',
+        '/templates/template10/fonts/SourceSerif4-SemiboldIt.otf'
+      ]
+    }
+  },
+  11: {
+    render: template11,
+    opts: {
+      cmd: 'xelatex',
+      fonts: [
+        '/templates/template11/fonts/LibreBaskerville-Regular.ttf',
+        '/templates/template11/fonts/LibreBaskerville-Bold.ttf',
+        '/templates/template11/fonts/LibreBaskerville-Italic.ttf',
+        '/templates/template11/fonts/texgyreheros-regular.otf'
+      ]
+    }
+  },
+  12: {
+    render: template12,
+    opts: {
+      cmd: 'xelatex',
+      fonts: [
+        '/templates/template12/fonts/LibreFranklin-Regular.ttf',
+        '/templates/template12/fonts/LibreFranklin-Bold.ttf',
+        '/templates/template12/fonts/LibreFranklin-Italic.ttf'
+      ]
+    }
+  }
 }
 
 export const TEMPLATE_IDS = Object.keys(templates).map(Number)

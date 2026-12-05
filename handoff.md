@@ -4,10 +4,11 @@ Stand: 2026-12-05, letzter Commit auf `main`: `54d1106` („Point the landing pa
 
 ## Projekt in Kürze
 
-Fork von [saadq/resumake.io](https://github.com/saadq/resumake.io): Next.js-App (React, TypeScript, styled-components, react-hook-form, jotai), die aus einem Formular bzw. einer JSON-Resume-Datei ein LaTeX-Dokument erzeugt und daraus über einen LaTeX-Compile-Server ein PDF baut. 9 Templates.
+Fork von [saadq/resumake.io](https://github.com/saadq/resumake.io): Next.js-App (React, TypeScript, styled-components, react-hook-form, jotai), die aus einem Formular bzw. einer JSON-Resume-Datei ein LaTeX-Dokument erzeugt und daraus über einen LaTeX-Compile-Server ein PDF baut. 12 Templates.
 
 Die App heißt jetzt **CVset**: Logo, Seitentitel, README, ZIP-README und `package.json`. Das Logo verwendet die Schrift Outfit (Medium) als SVG-Pfade, im gleichen Stil wie vorher. Unverändert bleiben bewusst der Hinweis „based on resumake.io by Saad Quadri“ und der Render-Dienst `resumake-latex`, damit dessen URL gleich bleibt. Das GitHub-Repo heißt jetzt `PavithV/cvset`.
 
+- Templates 10–12 (`template10.ts` … `template12.ts`) sind LaTeX-Nachbauten der JSON-Resume-Themes Pro, Harvard Classic und Jake Technical (MIT). Sie teilen sich das Layout in `src/lib/templates/singleColumn.ts`; jede Datei liefert nur Schriften, Größen, Farben und Abstände (Werte aus dem Print-CSS der Themes). xelatex, A4, Schriften in `public/templates/template1X/fonts/` (Upload je Build ca. 0,6–1,1 MB). Vorschaubilder 10–12 mit einem deutschen Beispiel-Lebenslauf, auf 1700×2200 gepolstert.
 - `src/lib/templates/template1.ts` … `template9.ts`: erzeugen den LaTeX-Code, `index.ts` wählt Template + Compiler (`pdflatex`/`xelatex`) und die mitzuschickenden Dateien aus `public/templates/templateN/`.
 - `src/lib/sanitize.ts`: `normalizeResume` (Defaults, Migration `work[].company` → `name`), `parseResume` (Import), `sanitize` (escaped `& % $ # _ { } ~ ^ \` in allen Nutzertexten, entfernt leere Einträge). Wird in `getTemplateData` aufgerufen, gilt also für alle Templates.
 - `src/lib/latex.ts`: schickt `.tex` + Ressourcen (Base64) an `${COMPILER_URL}/builds/sync`, weckt den Server beim Laden (`wakeCompiler`, aufgerufen in `src/pages/_app.tsx`).
