@@ -1,4 +1,4 @@
-// Minimal LaTeX compile server for resumake.io.
+// Minimal LaTeX compile server for CVset.
 //
 // Accepts the same request body as latex-on-http (https://latex.ytotech.com),
 // so the app can switch between the two by changing one URL:

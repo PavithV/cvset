@@ -1,6 +1,6 @@
 {
   "private": true,
-  "name": "resumake.io",
+  "name": "cvset",
   "version": "3.0.0",
   "engines": {
     "node": ">=20"

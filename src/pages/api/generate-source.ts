@@ -63,8 +63,8 @@ function generateSourceCode(formData: FormValues) {
  */
 function makeReadme(template: number, cmd: string): string {
   return stripIndent`
-    # Resumake Template ${template}
-    > LaTeX code generated at [resumake.io](https://resumake.io)
+    # CVset Template ${template}
+    > LaTeX code generated with CVset
     ## Usage
     To generate a PDF from this LaTeX code, navigate to this folder in a terminal and run:
         ${cmd} resume.tex

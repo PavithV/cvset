@@ -10,7 +10,7 @@ function App({ Component, pageProps }: AppProps) {
   return (
     <>
       <Head>
-        <title>Resumake</title>
+        <title>CVset</title>
       </Head>
       <GlobalStyle />
       <Component {...pageProps} />

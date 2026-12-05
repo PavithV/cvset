@@ -1,5 +1,5 @@
 # Render Blueprint for the LaTeX compile server in compiler/.
-# The resumake.io app itself is deployed separately (e.g. on Vercel).
+# The CVset app itself is deployed separately (e.g. on Vercel).
 services:
   - type: web
     name: resumake-latex

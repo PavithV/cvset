@@ -45,7 +45,7 @@ export const DEFAULT_SECTIONS: FormValues['sections'] = [
 ]
 
 /**
- * Fills in the resumake-specific fields that plain JSON Resume files lack,
+ * Fills in the CVset-specific fields that plain JSON Resume files lack,
  * and migrates resumes created with older versions of resumake.io,
  * which stored the company of a work entry as `company` instead of
  * the JSON Resume standard `name`.

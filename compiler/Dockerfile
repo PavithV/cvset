@@ -1,6 +1,6 @@
 FROM node:22-bookworm-slim
 
-# Only the TeX Live parts the resumake templates use, to keep the image small
+# Only the TeX Live parts the CVset templates use, to keep the image small
 RUN apt-get update \
   && apt-get install -y --no-install-recommends \
     texlive-latex-base \

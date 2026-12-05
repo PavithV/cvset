@@ -1,6 +1,6 @@
 <div align="center">
 
-# 📄 resumake.io
+# 📄 CVset
 
 **Elegant LaTeX resumes without writing a single line of TeX.**
 
@@ -86,8 +86,8 @@ Free Render services sleep after 15 minutes without requests, and waking up take
 To run it locally instead:
 
 ```bash
-docker build -t resumake-latex compiler
-docker run -p 8080:8080 resumake-latex
+docker build -t cvset-latex compiler
+docker run -p 8080:8080 cvset-latex
 # then start the app with NEXT_PUBLIC_LATEX_COMPILER_URL=http://localhost:8080
 ```
 
