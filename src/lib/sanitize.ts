@@ -1,4 +1,4 @@
-import { FormValues, Work } from '../types'
+import { Basics, FormValues, Work } from '../types'
 
 const LATEX_SPECIAL_CHARS: { [char: string]: string } = {
   '\\': '\\textbackslash{}',
@@ -45,6 +45,31 @@ export const DEFAULT_SECTIONS: FormValues['sections'] = [
 ]
 
 /**
+ * JSON Resume stores the website as `url` and the place as `location.city`
+ * and `region`, but the form and templates read `website` and
+ * `location.address`. The fields are moved, not copied, so that a value the
+ * user later clears in the form is not filled in again.
+ */
+function normalizeBasics({ url, ...rest }: Basics): Basics {
+  const basics: Basics = rest
+  if (url && !basics.website) {
+    basics.website = url
+  } else if (url) {
+    basics.url = url
+  }
+
+  if (basics.location && !basics.location.address) {
+    const { city, region, ...place } = basics.location
+    if (city || region) {
+      const address = [city, region].filter(Boolean).join(', ')
+      basics.location = { ...place, address }
+    }
+  }
+
+  return basics
+}
+
+/**
  * Fills in the CVset-specific fields that plain JSON Resume files lack,
  * and migrates resumes created with older versions of resumake.io,
  * which stored the company of a work entry as `company` instead of
@@ -53,6 +78,7 @@ export const DEFAULT_SECTIONS: FormValues['sections'] = [
 export function normalizeResume<T extends Partial<FormValues>>(values: T): T {
   return {
     ...values,
+    basics: values.basics && normalizeBasics(values.basics),
     headings: values.headings || {},
     sections: values.sections || DEFAULT_SECTIONS,
     work: values.work?.map(({ company, ...job }: Work) => ({

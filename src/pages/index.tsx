@@ -106,7 +106,16 @@ export default function Home() {
   }, [])
 
   const startNewSession = () => {
-    window.localStorage.clear()
+    // The draft exists only in localStorage, so deleting it cannot be undone
+    if (
+      hasSession &&
+      !confirm(
+        'Start a new resume? This deletes the one saved in this browser.'
+      )
+    ) {
+      return
+    }
+    localStorage.removeItem('jsonResume')
     router.push('/generator')
   }
 

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import getTemplateData, { TEMPLATE_IDS } from '.'
-import { DEFAULT_SECTIONS } from '../sanitize'
+import { DEFAULT_SECTIONS, normalizeResume } from '../sanitize'
 import { FormValues } from '../../types'
 
 const special = 'R&D 100% $5 #1 a_b {x} ~ ^ \\'
@@ -61,12 +61,18 @@ for (const id of TEMPLATE_IDS) {
   test(`template ${id} renders a plain JSON Resume`, () => {
     // Like a file from jsonresume.org: no sections or headings, legacy `company`
     const plain = {
-      basics: { name: 'Ada Lovelace' },
+      basics: {
+        name: 'Ada Lovelace',
+        url: 'ada.example.org',
+        location: { city: 'London', region: 'England' }
+      },
       work: [{ company: 'Analytical Engines' }],
       selectedTemplate: id
     } as unknown as FormValues
     const { texDoc } = getTemplateData(plain)
     assert.ok(texDoc.includes('Analytical Engines'))
+    assert.ok(texDoc.includes('ada.example.org'))
+    assert.ok(texDoc.includes('London, England'))
     // \b skips LaTeX's own \@ifundefined
     assert.doesNotMatch(texDoc, /\bundefined\b/)
   })
@@ -90,3 +96,40 @@ for (const id of TEMPLATE_IDS) {
     assert.ok(!texDoc.includes('WorkHeading'))
   })
 }
+
+test('JSON Resume url and city move into website and address once', () => {
+  const imported = normalizeResume({
+    basics: {
+      url: 'ada.example.org',
+      location: { city: 'London', countryCode: 'GB' }
+    }
+  })
+  assert.deepEqual(imported.basics, {
+    website: 'ada.example.org',
+    location: { countryCode: 'GB', address: 'London' }
+  })
+
+  // A field the user clears in the form must stay empty
+  const cleared = {
+    basics: {
+      website: '',
+      location: { ...imported.basics?.location, address: '' }
+    }
+  }
+  assert.deepEqual(normalizeResume(cleared).basics, cleared.basics)
+})
+
+test('existing website and address win over url and city', () => {
+  const basics = {
+    website: 'ada.dev',
+    url: 'ada.example.org',
+    location: { address: 'Karlsruhe', city: 'London' }
+  }
+  assert.deepEqual(normalizeResume({ basics }).basics, basics)
+})
+
+test('resumes without basics or location stay as they are', () => {
+  assert.equal(normalizeResume({}).basics, undefined)
+  const basics = { name: 'Ada', location: { countryCode: 'GB' } }
+  assert.deepEqual(normalizeResume({ basics }).basics, basics)
+})

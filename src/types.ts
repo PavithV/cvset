@@ -14,6 +14,7 @@ export type Basics = {
   name?: string
   email?: string
   phone?: string
+  url?: string
   location?: Location
   profiles?: Profile[] // TODO: revisit how profiles gets rendered
 

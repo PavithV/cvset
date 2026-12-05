@@ -17,7 +17,6 @@ export function WorkSection() {
       name: '',
       position: '',
       location: '',
-      summary: '',
       startDate: '',
       endDate: '',
       highlights: []
@@ -54,11 +53,6 @@ export function WorkSection() {
             name={`work.${index}.location`}
             label="Location"
             placeholder="Los Gatos, CA"
-          />
-          <LabeledInput
-            name={`work.${index}.summary`}
-            label="Summary"
-            placeholder="lorem ipsum"
           />
           <LabeledInput
             name={`work.${index}.startDate`}
