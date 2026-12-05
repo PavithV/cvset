@@ -211,14 +211,13 @@ export default function Home() {
         />
         <Facts>
           <li>
-            <strong>Free, no sign-up.</strong> There are no accounts. Your
-            draft is saved in this browser only.
+            <strong>Free, no sign-up.</strong> There are no accounts. Your draft
+            is saved in this browser only.
           </li>
           <li>
             <strong>{TEMPLATE_IDS.length} LaTeX templates</strong>, including
             Awesome-CV, Deedy, moderncv and Jake Technical. Switch at any time
-            without retyping.{' '}
-            <Link href="/templates">See all templates</Link>.
+            without retyping. <Link href="/templates">See all templates</Link>.
           </li>
           <li>
             <strong>Text-based PDF.</strong> LaTeX typesets the resume, so the
@@ -226,8 +225,7 @@ export default function Home() {
           </li>
           <li>
             <strong>JSON Resume in and out.</strong> Import an existing
-            resume.json or export yours. You can also download the LaTeX
-            source.
+            resume.json or export yours. You can also download the LaTeX source.
           </li>
         </Facts>
       </Main>
