@@ -1,4 +1,5 @@
 import dynamic from 'next/dynamic'
+import Head from 'next/head'
 import styled from 'styled-components'
 
 import { Form } from '../components/generator/Form'
@@ -23,6 +24,11 @@ const Main = styled.main`
 export default function GeneratorPage() {
   return (
     <Main>
+      <Head>
+        <title>Resume Editor - CVset</title>
+        {/* empty editor: nothing for search to show */}
+        <meta name="robots" content="noindex, follow" />
+      </Head>
       <Header />
       <Sidebar />
       <Form />

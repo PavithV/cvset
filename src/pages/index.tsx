@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react'
+import Head from 'next/head'
 import Link from 'next/link'
 import { useRouter } from 'next/router'
 import styled from 'styled-components'
@@ -11,9 +12,9 @@ import { parseResume } from '../lib/sanitize'
 import { COMPILER_URL } from '../lib/latex'
 
 const Wrapper = styled.div`
-  height: 100vh;
+  min-height: 100vh;
   display: grid;
-  grid-template-rows: 1fr 75px;
+  grid-template-rows: 1fr auto;
 `
 
 const Main = styled.main`
@@ -26,6 +27,7 @@ const Main = styled.main`
 const Footer = styled.footer`
   background: ${darken(0.02, colors.background)};
   border-top: 1px solid ${colors.borders};
+  min-height: 75px;
   padding: 0 50px;
 
   display: flex;
@@ -36,7 +38,9 @@ const Footer = styled.footer`
   color: ${lighten(0.3, colors.background)};
 
   @media screen and (max-width: 850px) {
-    padding: 0 15px;
+    padding: 15px;
+    flex-wrap: wrap;
+    gap: 0.75em 1.5em;
   }
 
   a {
@@ -50,7 +54,42 @@ const Footer = styled.footer`
 
 const Copyright = styled.span`
   flex: 1;
+
+  @media screen and (max-width: 850px) {
+    flex-basis: 100%;
+  }
 `
+
+const Title = styled.h1`
+  margin: 0 0 0.4em;
+  font-size: 1.4em;
+  font-weight: 500;
+`
+
+const Intro = styled.p`
+  max-width: 34em;
+  margin: 0 1em 1.5em;
+  text-align: center;
+  line-height: 1.5;
+  color: ${lighten(0.55, colors.background)};
+`
+
+const SITE_URL = 'https://pavith.runs-on.dev/'
+const DESCRIPTION =
+  'Build a clean, LaTeX-typeset resume in your browser and download it as a PDF. Pick a template, fill in your details, import or export JSON Resume.'
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: 'CVset',
+  url: SITE_URL,
+  applicationCategory: 'BusinessApplication',
+  operatingSystem: 'Any (web browser)',
+  description: DESCRIPTION,
+  author: { '@type': 'Person', name: 'Pavith Vickneswararajah' },
+  isBasedOn: 'https://github.com/saadq/resumake.io',
+  codeRepository: 'https://github.com/PavithV/resumake.io'
+}
 
 const HiddenInput = styled.input`
   display: none;
@@ -94,8 +133,32 @@ export default function Home() {
 
   return (
     <Wrapper>
+      <Head>
+        <title>CVset - LaTeX Resume Builder, Download as PDF</title>
+        <meta name="description" content={DESCRIPTION} />
+        <link rel="canonical" href={SITE_URL} />
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content="CVset" />
+        <meta property="og:title" content="CVset - LaTeX Resume Builder" />
+        <meta property="og:description" content={DESCRIPTION} />
+        <meta property="og:url" content={SITE_URL} />
+        <meta property="og:image" content={`${SITE_URL}og.png`} />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
+      </Head>
       <Main>
-        <Logo marginBottom="0.75em" />
+        <Logo marginBottom="0.5em" />
+        <Title>LaTeX resume builder</Title>
+        <Intro>
+          Fill in a form, pick a LaTeX template and download a typeset PDF
+          resume. Your draft is saved in your browser; import or export it as
+          JSON Resume.
+        </Intro>
         <PrimaryButton onClick={startNewSession}>Make New Resume</PrimaryButton>
         {hasSession && (
           <Link href="/generator" style={{ textDecoration: 'none' }}>
@@ -122,6 +185,7 @@ export default function Home() {
           To build the PDF, your resume is sent to{' '}
           <a href={COMPILER_URL}>{COMPILER_URL.replace(/^https?:\/\//, '')}</a>.
         </span>
+        <Link href="/templates">Templates</Link>
         <a href="https://github.com/PavithV/resumake.io">Source</a>
         <a href="https://github.com/PavithV/resumake.io/issues">Issues</a>
       </Footer>

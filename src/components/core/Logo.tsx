@@ -15,6 +15,8 @@ export function Logo(props: Props) {
       height={70 * (props.scale ?? 1)}
       viewBox="0 0 145 70"
       xmlns="http://www.w3.org/2000/svg"
+      role="img"
+      aria-label="CVset"
       style={{ ...props }}
     >
       <rect x={0} y={0} width={145} height={70} fill="transparent" />

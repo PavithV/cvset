@@ -6,6 +6,8 @@
 
 Pick a template, fill in your details, press <kbd>Make</kbd> and get a polished PDF.
 
+**[Try it live → pavith.runs-on.dev](https://pavith.runs-on.dev/)**
+
 [![CI](https://github.com/PavithV/resumake.io/actions/workflows/ci.yaml/badge.svg)](https://github.com/PavithV/resumake.io/actions/workflows/ci.yaml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
