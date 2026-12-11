@@ -1,11 +1,15 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/router'
 import { useFormContext, useWatch } from 'react-hook-form'
-import { MdKeyboardArrowDown, MdKeyboardArrowUp } from 'react-icons/md'
+import {
+  MdKeyboardArrowDown,
+  MdKeyboardArrowUp,
+  MdUnfoldMore
+} from 'react-icons/md'
 import styled from 'styled-components'
 
-import { colors } from '../../theme'
+import { colors, media } from '../../theme'
 import { PrimaryButton } from '../core/Button'
 import { DEFAULT_SECTIONS } from '../../lib/sanitize'
 import {
@@ -19,7 +23,37 @@ import { FormValues } from '../../types'
 const Aside = styled.aside`
   grid-area: sidebar;
   border-right: 1px solid ${colors.borders};
-  padding: 24px 36px;
+  padding: 24px 28px;
+
+  ${media.mobile} {
+    border-right: none;
+    border-bottom: 1px solid ${colors.borders};
+    padding: 8px 12px;
+  }
+`
+
+/* On small screens the list folds away behind this button */
+const SectionsToggle = styled.button`
+  display: none;
+
+  ${media.mobile} {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    min-height: 44px;
+    padding: 0 4px;
+    font: inherit;
+    color: ${colors.foreground};
+    background: transparent;
+    border: none;
+    cursor: pointer;
+
+    svg {
+      font-size: 20px;
+      color: #8a909c;
+    }
+  }
 `
 
 const Nav = styled.nav`
@@ -29,6 +63,15 @@ const Nav = styled.nav`
   justify-content: center;
   gap: 24px;
   margin-bottom: 28px;
+
+  ${media.mobile} {
+    gap: 0;
+    margin: 4px 0 8px;
+
+    &[data-open='false'] {
+      display: none;
+    }
+  }
 `
 
 const Row = styled.div`
@@ -36,6 +79,10 @@ const Row = styled.div`
   align-items: center;
   justify-content: space-between;
   gap: 8px;
+
+  ${media.mobile} {
+    min-height: 44px;
+  }
 `
 
 const StyledLink = styled(Link)<{ $active: boolean }>`
@@ -44,6 +91,11 @@ const StyledLink = styled(Link)<{ $active: boolean }>`
   color: ${colors.foreground};
 
   ${(props) => props.$active && `color: ${colors.primary};`}
+
+  ${media.mobile} {
+    flex: 1;
+    padding: 12px 4px;
+  }
 `
 
 const MoveButtons = styled.div`
@@ -54,7 +106,10 @@ const MoveButtons = styled.div`
 const MoveButton = styled.button`
   display: flex;
   align-items: center;
-  padding: 2px;
+  justify-content: center;
+  min-width: 24px;
+  min-height: 24px;
+  padding: 0;
   border: none;
   border-radius: 4px;
   background: transparent;
@@ -78,6 +133,19 @@ const MoveButton = styled.button`
     opacity: 0.2;
     cursor: default;
   }
+
+  ${media.mobile} {
+    min-width: 44px;
+    min-height: 44px;
+    font-size: 22px;
+  }
+`
+
+/* The tab bar has its own MAKE button on small screens */
+const MakeButton = styled(PrimaryButton)`
+  ${media.mobile} {
+    display: none;
+  }
 `
 
 const labels: Record<SectionId, string> = {
@@ -91,9 +159,20 @@ const labels: Record<SectionId, string> = {
 
 type Direction = -1 | 1
 
+function currentLabel(section: string) {
+  if (section === 'templates') {
+    return 'Templates'
+  }
+  if (section === 'basics') {
+    return labels.profile
+  }
+  return labels[section as SectionId] || ''
+}
+
 export function Sidebar() {
   const router = useRouter()
   const { section: currSection = 'basics' } = router.query
+  const [open, setOpen] = useState(false)
 
   const { control, setValue } = useFormContext<FormValues>()
   const sections = useWatch({ control, name: 'sections' }) || DEFAULT_SECTIONS
@@ -125,6 +204,7 @@ export function Sidebar() {
       <StyledLink
         href={`/generator?section=${section}`}
         $active={section === currSection}
+        onClick={() => setOpen(false)}
       >
         {label}
       </StyledLink>
@@ -133,7 +213,16 @@ export function Sidebar() {
 
   return (
     <Aside>
-      <Nav>
+      <SectionsToggle
+        type="button"
+        aria-expanded={open}
+        aria-controls="editor-sections"
+        onClick={() => setOpen(!open)}
+      >
+        <span>Section: {currentLabel(String(currSection))}</span>
+        <MdUnfoldMore />
+      </SectionsToggle>
+      <Nav id="editor-sections" data-open={open}>
         <Row>{link('templates', 'Templates')}</Row>
         <Row>{link('basics', labels.profile)}</Row>
 
@@ -175,7 +264,7 @@ export function Sidebar() {
         ))}
       </Nav>
 
-      <PrimaryButton form="resume-form">MAKE</PrimaryButton>
+      <MakeButton form="resume-form">MAKE</MakeButton>
     </Aside>
   )
 }

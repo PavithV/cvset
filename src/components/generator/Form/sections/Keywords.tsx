@@ -9,12 +9,11 @@ import { colors } from '../../../../theme'
 
 const Pill = styled.div`
   display: inline-flex;
+  align-items: center;
   border: 1px solid ${colors.borders};
   border-radius: 100px;
-  padding: 8px 16px;
-  padding-right: 4px;
+  padding: 4px 4px 4px 16px;
   gap: 4px;
-}
 `
 
 const PillsContainer = styled.div`

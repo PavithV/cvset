@@ -5,7 +5,7 @@ import type { PDFDocumentProxy } from 'pdfjs-dist/types/src/display/api'
 import styled from 'styled-components'
 import { MdFileDownload } from 'react-icons/md'
 import { resumeAtom } from '../../atoms/resume'
-import { colors } from '../../theme'
+import { colors, media } from '../../theme'
 
 const workerSrc = `//cdnjs.cloudflare.com/ajax/libs/pdf.js/${pdfjs.version}/pdf.worker.js`
 pdfjs.GlobalWorkerOptions.workerSrc = workerSrc
@@ -14,6 +14,11 @@ const Output = styled.output`
   grid-area: preview;
   background: ${(props) => props.theme.lightBlack};
   overflow-y: auto;
+
+  ${media.mobile} {
+    flex: 1;
+    overflow: visible;
+  }
 `
 
 const PdfContainer = styled.article`
@@ -43,6 +48,7 @@ const ResumePage = styled(Page)`
 
 const Toolbar = styled.div`
   display: flex;
+  flex-wrap: wrap;
   gap: 4px;
   padding: 10px 16px;
   border-bottom: 1px solid ${colors.borders};
@@ -65,6 +71,11 @@ const ToolButton = styled.button`
 
   svg {
     font-size: 20px;
+  }
+
+  ${media.mobile} {
+    height: 44px;
+    font-size: 14px;
   }
 
   &:hover {

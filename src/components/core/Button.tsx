@@ -1,6 +1,6 @@
 import styled from 'styled-components'
 import { lighten, darken, rgba } from 'polished'
-import { colors } from '../../theme'
+import { colors, media } from '../../theme'
 
 export const Button = styled.button`
   display: flex;
@@ -59,10 +59,21 @@ export const MiniButton = styled(Button)`
   background: ${colors.borders};
   border: none;
   border-radius: 4px;
+
+  ${media.mobile} {
+    min-height: 44px;
+    margin: 0;
+  }
 `
 
 export const AddButton = styled.button`
   padding: 0.5rem 0.75rem;
+
+  ${media.mobile} {
+    min-height: 44px;
+    font-size: 1rem;
+  }
+
   cursor: pointer;
   outline: none;
   border: none;
@@ -73,6 +84,16 @@ export const AddButton = styled.button`
 export const IconButton = styled.button`
   display: flex;
   align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  min-height: 24px;
+
+  ${media.mobile} {
+    min-width: 44px;
+    min-height: 44px;
+    font-size: 20px;
+  }
+
   outline: none;
   border: none;
   background: transparent;

@@ -1,0 +1,15 @@
+# CVset
+
+> CVset is a free, open-source web app that builds a LaTeX-typeset PDF resume from a form. No accounts; the draft is saved in the browser only. Resumes can be imported and exported as JSON Resume. It is a fork of resumake.io by Saad Quadri (MIT).
+
+## Pages
+- [LaTeX resume builder](https://pavith.runs-on.dev/): overview of features and how it works
+- [LaTeX resume templates](https://pavith.runs-on.dev/templates): previews of the 12 templates (including Awesome-CV, Deedy, moderncv, Jake Technical)
+
+## Source and licence
+- [GitHub repository](https://github.com/PavithV/cvset): source code, MIT licence
+- [Original project: resumake.io](https://github.com/saadq/resumake.io): upstream by Saad Quadri
+
+## Notes
+- The draft is stored only in the browser (localStorage). To make the PDF, the resume is sent as LaTeX source to a LaTeX compile server.
+- The /generator editor is intentionally not indexed.

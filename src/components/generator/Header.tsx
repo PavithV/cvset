@@ -2,7 +2,7 @@ import Link from 'next/link'
 import styled from 'styled-components'
 
 import { Logo } from '../core/Logo'
-import { colors } from '../../theme'
+import { colors, media } from '../../theme'
 
 const StyledHeader = styled.header`
   grid-area: header;
@@ -12,6 +12,10 @@ const StyledHeader = styled.header`
   justify-content: center;
   align-items: center;
   border-bottom: 1px solid ${colors.borders};
+
+  ${media.mobile} {
+    height: 56px;
+  }
 `
 export function Header() {
   return (

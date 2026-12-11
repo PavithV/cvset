@@ -13,6 +13,7 @@ import { AwardSection } from './sections/AwardsSection'
 import { ProjectsSection } from './sections/projectsSection'
 import { resumeAtom } from '../../../atoms/resume'
 import { FormValues } from '../../../types'
+import { media } from '../../../theme'
 
 import latex from '../../../lib/latex'
 import { DEFAULT_SECTIONS, parseResume } from '../../../lib/sanitize'
@@ -26,6 +27,10 @@ async function generateResume(formData: FormValues): Promise<string> {
 const StyledForm = styled.form`
   grid-area: form;
   overflow: auto;
+
+  ${media.mobile} {
+    overflow: visible;
+  }
 `
 
 export const initialFormValues: FormValues = {

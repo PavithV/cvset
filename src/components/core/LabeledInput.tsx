@@ -1,3 +1,4 @@
+import { useId } from 'react'
 import styled from 'styled-components'
 import { Input, InputProps } from './Input'
 import { colors } from '../../theme'
@@ -22,11 +23,15 @@ interface Props extends Omit<InputProps, 'formContext'> {
   label: string
 }
 
-export function LabeledInput({ label, ...inputProps }: Props) {
+export function LabeledInput({ label, id, ...inputProps }: Props) {
+  // links the label to the field for screen readers and taps on the label
+  const autoId = useId()
+  const inputId = id || autoId
+
   return (
     <Container>
-      <Label>{label}</Label>
-      <Input {...inputProps} />
+      <Label htmlFor={inputId}>{label}</Label>
+      <Input id={inputId} {...inputProps} />
     </Container>
   )
 }

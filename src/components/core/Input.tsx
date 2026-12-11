@@ -1,7 +1,7 @@
 import { InputHTMLAttributes } from 'react'
 import { FieldPath, useFormContext } from 'react-hook-form'
 import styled from 'styled-components'
-import { colors } from '../../theme'
+import { colors, media } from '../../theme'
 import { FormValues } from '../../types'
 
 export const StyledInput = styled.input`
@@ -12,6 +12,11 @@ export const StyledInput = styled.input`
   color: ${colors.white};
   font-size: 0.85rem;
   border-radius: 4px;
+
+  /* below 16px iOS zooms into the page when the field gets focus */
+  ${media.mobile} {
+    font-size: 16px;
+  }
 
   &:focus {
     outline: 1px solid ${colors.primary};

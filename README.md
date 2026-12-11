@@ -30,6 +30,7 @@ Pick a template, fill in your details, press <kbd>Make</kbd> and get a polished 
 - 👀 **Live PDF preview** right next to the form
 - 📥 **Import** an existing resume from a [JSON Resume](https://jsonresume.org) file
 - 📤 **Export** as PDF, LaTeX source (`.zip`) or JSON
+- 📱 **Works on phones**: switch between editing and the PDF preview with one tap
 - 💾 **Autosave**: your data stays in your browser between sessions
 - 🧩 **Flexible sections**: profile, education, work, skills, projects and awards, each with custom headings, in the order you choose (↑/↓ in the sidebar)
 

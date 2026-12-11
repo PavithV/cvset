@@ -23,6 +23,7 @@ const Main = styled.main`
   flex-direction: column;
   align-items: center;
   justify-content: center;
+  padding: 3em 0;
 `
 
 const Footer = styled.footer`
@@ -78,6 +79,29 @@ const Intro = styled.p`
   color: ${lighten(0.55, colors.background)};
 `
 
+const Section = styled.section`
+  max-width: 34em;
+  margin: 2em 1em 0;
+  line-height: 1.5;
+  color: ${lighten(0.55, colors.background)};
+
+  h2 {
+    margin-bottom: 0.5em;
+    font-size: 1.1em;
+    font-weight: 500;
+    color: ${colors.foreground};
+  }
+
+  ol {
+    padding-left: 1.2em;
+    list-style: decimal;
+  }
+
+  li {
+    margin-bottom: 0.5em;
+  }
+`
+
 const Facts = styled.ul`
   max-width: 34em;
   margin: 2em 1em 0;
@@ -100,21 +124,45 @@ const Facts = styled.ul`
 `
 
 const SITE_URL = 'https://pavith.runs-on.dev/'
-const DESCRIPTION =
-  'Build a clean, LaTeX-typeset resume in your browser and download it as a PDF. Pick a template, fill in your details, import or export JSON Resume.'
+const DESCRIPTION = `Free LaTeX resume builder with ${TEMPLATE_IDS.length} templates. Fill in a form and download a text-based PDF. No sign-up; your draft stays in your browser. JSON Resume import and export.`
+
+const AUTHOR_ID = `${SITE_URL}#author`
 
 const jsonLd = {
   '@context': 'https://schema.org',
-  '@type': 'WebApplication',
-  name: 'CVset',
-  url: SITE_URL,
-  applicationCategory: 'BusinessApplication',
-  operatingSystem: 'Any (web browser)',
-  description: DESCRIPTION,
-  author: { '@type': 'Person', name: 'Pavith Vickneswararajah' },
-  isBasedOn: 'https://github.com/saadq/resumake.io',
-  codeRepository: 'https://github.com/PavithV/cvset',
-  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      '@id': `${SITE_URL}#website`,
+      url: SITE_URL,
+      name: 'CVset',
+      inLanguage: 'en',
+      publisher: { '@id': AUTHOR_ID }
+    },
+    {
+      '@type': 'Person',
+      '@id': AUTHOR_ID,
+      name: 'Pavith Vickneswararajah',
+      sameAs: ['https://github.com/PavithV']
+    },
+    {
+      '@type': 'WebApplication',
+      '@id': `${SITE_URL}#app`,
+      name: 'CVset',
+      url: SITE_URL,
+      description: DESCRIPTION,
+      applicationCategory: 'BusinessApplication',
+      operatingSystem: 'Any (web browser)',
+      browserRequirements: 'Requires JavaScript',
+      isAccessibleForFree: true,
+      image: `${SITE_URL}og.png`,
+      author: { '@id': AUTHOR_ID },
+      isBasedOn: 'https://github.com/saadq/resumake.io',
+      license: 'https://opensource.org/licenses/MIT',
+      sameAs: ['https://github.com/PavithV/cvset'],
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }
+    }
+  ]
 }
 
 const HiddenInput = styled.input`
@@ -169,7 +217,7 @@ export default function Home() {
   return (
     <Wrapper>
       <Head>
-        <title>CVset - LaTeX Resume Builder, Download as PDF</title>
+        <title>CVset - Free LaTeX Resume Builder, Download as PDF</title>
         <meta name="description" content={DESCRIPTION} />
         <link rel="canonical" href={SITE_URL} />
         <meta property="og:type" content="website" />
@@ -228,6 +276,35 @@ export default function Home() {
             resume.json or export yours. You can also download the LaTeX source.
           </li>
         </Facts>
+        <Section>
+          <h2>How it works</h2>
+          <ol>
+            <li>Pick one of the {TEMPLATE_IDS.length} LaTeX templates.</li>
+            <li>
+              Fill in your profile, education, work experience, skills, projects
+              and awards. Change the order of the sections with the arrows in
+              the sidebar.
+            </li>
+            <li>
+              Click MAKE. Your resume is typeset with LaTeX and shown as a PDF
+              next to the form, or under Preview on a phone.
+            </li>
+            <li>
+              Download the PDF, the LaTeX source as a .zip file to edit it
+              further, for example in Overleaf, or your data as a JSON Resume
+              file.
+            </li>
+          </ol>
+        </Section>
+        <Section>
+          <h2>Where your data goes</h2>
+          <p>
+            There are no accounts. Your draft is saved in this browser
+            (localStorage) and nowhere else. When you click MAKE, your resume is
+            sent as LaTeX source to a LaTeX compile server, which returns the
+            PDF. Page views are counted with Vercel Analytics.
+          </p>
+        </Section>
       </Main>
       <Footer>
         <Copyright>

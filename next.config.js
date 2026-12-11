@@ -4,6 +4,10 @@
 const NextConfig = {
   reactStrictMode: true,
   swcMinify: true,
+  // AVIF is about 20-30 % smaller than WebP for the template previews
+  images: {
+    formats: ['image/avif', 'image/webp']
+  },
   async headers() {
     return [
       {
