@@ -7,6 +7,7 @@ import {
   MdKeyboardArrowUp,
   MdUnfoldMore
 } from 'react-icons/md'
+import { useAtom } from 'jotai'
 import styled from 'styled-components'
 
 import { colors, media } from '../../theme'
@@ -19,6 +20,7 @@ import {
   moveSection
 } from '../../lib/sectionOrder'
 import { FormValues } from '../../types'
+import { resumeAtom } from '../../atoms/resume'
 
 const Aside = styled.aside`
   grid-area: sidebar;
@@ -173,6 +175,7 @@ export function Sidebar() {
   const router = useRouter()
   const { section: currSection = 'basics' } = router.query
   const [open, setOpen] = useState(false)
+  const [{ isLoading }] = useAtom(resumeAtom)
 
   const { control, setValue } = useFormContext<FormValues>()
   const sections = useWatch({ control, name: 'sections' }) || DEFAULT_SECTIONS
@@ -264,7 +267,9 @@ export function Sidebar() {
         ))}
       </Nav>
 
-      <MakeButton form="resume-form">MAKE</MakeButton>
+      <MakeButton form="resume-form" aria-disabled={isLoading}>
+        MAKE
+      </MakeButton>
     </Aside>
   )
 }

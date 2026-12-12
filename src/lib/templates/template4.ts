@@ -244,7 +244,7 @@ const generator: Generator = {
           line1 += `\\runsubsection{\\large{${name}}}`
         }
 
-        if (keywords) {
+        if (keywords?.length) {
           line2 += `\\descript{| ${keywords.join(', ')}}`
         }
 

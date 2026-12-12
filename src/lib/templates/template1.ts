@@ -201,7 +201,7 @@ const generator: Generator = {
           line1 += `{\\textbf{${name}}}`
         }
 
-        if (keywords) {
+        if (keywords?.length) {
           line1 += ` {\\sl ${keywords.join(', ')}} `
         }
 

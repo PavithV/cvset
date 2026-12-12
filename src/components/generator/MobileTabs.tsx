@@ -1,7 +1,9 @@
+import { useAtom } from 'jotai'
 import styled from 'styled-components'
 
 import { PrimaryButton } from '../core/Button'
 import { colors, media } from '../../theme'
+import { resumeAtom } from '../../atoms/resume'
 
 export type EditorView = 'edit' | 'preview'
 
@@ -54,6 +56,8 @@ interface Props {
  * form (it stays mounted while hidden) and shows the preview.
  */
 export function MobileTabs({ view, onChange }: Props) {
+  const [{ isLoading }] = useAtom(resumeAtom)
+
   return (
     <Bar aria-label="Editor view">
       <Tab
@@ -70,7 +74,11 @@ export function MobileTabs({ view, onChange }: Props) {
       >
         Preview
       </Tab>
-      <MakeButton form="resume-form" onClick={() => onChange('preview')}>
+      <MakeButton
+        form="resume-form"
+        aria-disabled={isLoading}
+        onClick={() => onChange('preview')}
+      >
         MAKE
       </MakeButton>
     </Bar>

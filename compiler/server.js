@@ -206,6 +206,14 @@ function setCorsHeaders(req, res) {
   res.setHeader('Access-Control-Allow-Headers', 'Content-Type')
 }
 
+function parsePath(url) {
+  try {
+    return new URL(url, 'http://localhost').pathname
+  } catch {
+    throw new HttpError(400, 'Invalid request URL')
+  }
+}
+
 function sendJson(res, status, body) {
   res.writeHead(status, { 'Content-Type': 'application/json' })
   res.end(JSON.stringify(body))
@@ -213,9 +221,11 @@ function sendJson(res, status, body) {
 
 const server = http.createServer(async (req, res) => {
   setCorsHeaders(req, res)
-  const { pathname } = new URL(req.url, 'http://localhost')
 
   try {
+    // Inside the try: a malformed request path (e.g. "//[") makes URL throw,
+    // and an error thrown outside of it would crash the whole server
+    const pathname = parsePath(req.url)
     if (req.method === 'OPTIONS') {
       res.writeHead(204)
       res.end()
@@ -241,6 +251,11 @@ const server = http.createServer(async (req, res) => {
       sendJson(res, 500, { error: 'Internal server error' })
     }
   }
+})
+
+// Log instead of exiting, so one bad request cannot stop all builds
+process.on('unhandledRejection', (error) => {
+  console.error('Unhandled rejection:', error)
 })
 
 server.listen(PORT, () => {

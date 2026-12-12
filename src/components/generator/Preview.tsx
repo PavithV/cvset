@@ -158,10 +158,13 @@ export function Preview() {
         <ToolButton type="button" onClick={downloadJson}>
           <MdFileDownload /> JSON
         </ToolButton>
-        {resume.isLoading && <Status>Building PDF…</Status>}
-        {resume.isError && (
-          <Status>Could not build the PDF. Please try again.</Status>
-        )}
+        <Status role="status">
+          {resume.isLoading &&
+            (resume.isSlow
+              ? 'Starting the PDF server, this can take up to a minute…'
+              : 'Building PDF…')}
+          {resume.isError && resume.errorMessage}
+        </Status>
       </Toolbar>
       <PdfContainer>
         <ResumeDocument

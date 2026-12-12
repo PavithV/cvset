@@ -3,6 +3,12 @@ import { WHITESPACE } from './constants'
 import renderSections from './sections'
 import type { FormValues, Generator } from '../../types'
 
+// moderncv puts a comma before every non-empty \cventry argument, and an
+// empty \textit{} counts as non-empty ("Project, .")
+function italic(text?: string) {
+  return text ? `\\textit{${text}}` : ''
+}
+
 const generator: Generator = {
   profileSection(basics = {}) {
     const { name, email, phone, location = {}, website } = basics
@@ -59,7 +65,7 @@ const generator: Generator = {
             {${degreeLine}}
             {${institution || ''}}
             {${score ? `GPA: ${score}` : ''}}
-            {\\textit{${location || ''}}}
+            {${italic(location)}}
             {}
         `
       })}
@@ -155,7 +161,7 @@ const generator: Generator = {
             {}
             {${name || ''}}
             {}
-            {\\textit{${keywords.join(', ')}}}
+            {${italic(keywords.join(', '))}}
             {}
             {${detailsLine}}
           \\vspace{1mm}
@@ -189,7 +195,7 @@ const generator: Generator = {
             {}
             {${title || ''}}
             {}
-            {\\textit{${date || ''}}}
+            {${italic(date)}}
             {}
             {${detailsLine}}
           \\vspace{1mm}

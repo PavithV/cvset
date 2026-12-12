@@ -17,6 +17,14 @@ export function wakeCompiler() {
   }
 }
 
+/** A failed build; status is the HTTP status of the compile server */
+export class CompileError extends Error {
+  constructor(readonly status: number, message: string) {
+    super(message)
+    this.name = 'CompileError'
+  }
+}
+
 export default async function latex(texDoc: string, opts: LaTeXOpts) {
   const files = [
     ...(opts.inputs || []).map((url) => [url, basename(url)]),
@@ -38,7 +46,7 @@ export default async function latex(texDoc: string, opts: LaTeXOpts) {
     })
   })
   if (!res.ok) {
-    throw new Error(await res.text())
+    throw new CompileError(res.status, await res.text())
   }
 
   return URL.createObjectURL(await res.blob())

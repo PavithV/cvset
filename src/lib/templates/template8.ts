@@ -185,7 +185,7 @@ const generator: Generator = {
           line += ` ${description}`
         }
 
-        if (keywords) {
+        if (keywords?.length) {
           line += ` ${keywords.join(', ')}`
         }
 

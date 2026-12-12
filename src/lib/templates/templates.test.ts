@@ -95,6 +95,25 @@ for (const id of TEMPLATE_IDS) {
     assert.equal(texDoc, getTemplateData(base).texDoc)
     assert.ok(!texDoc.includes('WorkHeading'))
   })
+
+  test(`template ${id} writes no empty lists for entries without bullets`, () => {
+    const { texDoc } = getTemplateData({
+      basics: { name: 'Ada Lovelace' },
+      work: [{ name: 'Analytical Engines', position: 'Dev', highlights: [] }],
+      projects: [{ name: 'Notes', keywords: [] }],
+      skills: [{ name: 'Maths', keywords: [' '] }],
+      awards: [{ title: 'Prize' }],
+      sections: DEFAULT_SECTIONS,
+      selectedTemplate: id
+    } as FormValues)
+    const body = texDoc.slice(texDoc.indexOf('\\begin{document}'))
+    // An empty list is a LaTeX error ("missing \item")
+    assert.doesNotMatch(body, /\\begin\{(\w+)\}[\s%]*\\end\{\1\}/)
+    // moderncv prints "Notes, ." for an empty \textit{} argument
+    assert.doesNotMatch(body, /\{\\textit\{\}\}/)
+    assert.ok(body.includes('Analytical Engines'))
+    assert.ok(body.includes('Notes'))
+  })
 }
 
 test('JSON Resume url and city move into website and address once', () => {

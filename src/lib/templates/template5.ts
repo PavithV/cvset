@@ -187,7 +187,7 @@ const generator: Omit<Generator, 'resumeHeader'> = {
           projectLine += `\\textbf{${name}}`
         }
 
-        if (keywords) {
+        if (keywords?.length) {
           projectLine += `, {\\sl ${keywords.join(', ')}}`
         }
 

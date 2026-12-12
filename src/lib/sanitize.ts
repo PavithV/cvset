@@ -119,6 +119,27 @@ function nonBlank<T>(list?: T[]): T[] | undefined {
   return kept?.length ? kept : undefined
 }
 
+function nonBlankText(list?: string[]): string[] | undefined {
+  const kept = list?.filter(
+    (text) => typeof text === 'string' && text.trim() !== ''
+  )
+  return kept?.length ? kept : undefined
+}
+
+// An empty highlights or keywords list would become an empty itemize, which
+// is a LaTeX error ("missing \item"); templates skip the list when it is unset
+function withoutBlankLists<
+  T extends { highlights?: string[]; keywords?: string[] }
+>(list?: T[]): T[] | undefined {
+  return nonBlank(list)?.map((entry) => ({
+    ...entry,
+    ...('highlights' in entry && {
+      highlights: nonBlankText(entry.highlights)
+    }),
+    ...('keywords' in entry && { keywords: nonBlankText(entry.keywords) })
+  }))
+}
+
 /**
  * Escapes all user-provided text so that it can be safely
  * inserted into a LaTeX document, and drops entries the user left blank.
@@ -131,9 +152,9 @@ export function sanitize(values: FormValues): FormValues {
     ...(escapeValue({
       ...resume,
       education: nonBlank(resume.education),
-      work: nonBlank(resume.work),
-      skills: nonBlank(resume.skills),
-      projects: nonBlank(resume.projects),
+      work: withoutBlankLists(resume.work),
+      skills: withoutBlankLists(resume.skills),
+      projects: withoutBlankLists(resume.projects),
       awards: nonBlank(resume.awards)
     }) as FormValues),
     headings: escapeValue(headings) as FormValues['headings'],

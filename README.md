@@ -27,7 +27,7 @@ Pick a template, fill in your details, press <kbd>Make</kbd> and get a polished 
 ## ✨ Features
 
 - 🎨 **12 LaTeX templates**: switch at any time and see how your resume looks in each design
-- 👀 **Live PDF preview** right next to the form
+- 👀 **PDF preview** right next to the form
 - 📥 **Import** an existing resume from a [JSON Resume](https://jsonresume.org) file
 - 📤 **Export** as PDF, LaTeX source (`.zip`) or JSON
 - 📱 **Works on phones**: switch between editing and the PDF preview with one tap
