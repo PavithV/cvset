@@ -8,11 +8,12 @@ import { Logo } from '../components/core/Logo'
 import { PrimaryButton } from '../components/core/Button'
 import { colors } from '../theme'
 import { TEMPLATE_IDS, TEMPLATE_NAMES } from '../lib/templates'
+import { TEMPLATE_DESCRIPTIONS } from '../lib/templates/descriptions'
 
 const HOME_URL = 'https://pavith.runs-on.dev/'
 const SITE_URL = `${HOME_URL}templates`
-const TITLE = `${TEMPLATE_IDS.length} Free LaTeX Resume Templates - CVset`
-const DESCRIPTION = `Preview ${TEMPLATE_IDS.length} free LaTeX resume templates, including Awesome-CV, Deedy and moderncv. Fill in your details in the browser and download a PDF. No sign-up.`
+const TITLE = `${TEMPLATE_IDS.length} Free LaTeX CV & Resume Templates (PDF + .tex) - CVset`
+const DESCRIPTION = `${TEMPLATE_IDS.length} free LaTeX CV and resume templates, including Awesome-CV, Deedy and moderncv. Fill in a form, download the PDF or the .tex source. No sign-up.`
 
 const Main = styled.main`
   max-width: 1100px;
@@ -61,13 +62,14 @@ const jsonLd = {
     {
       '@type': 'ItemList',
       '@id': `${SITE_URL}#list`,
-      name: 'CVset LaTeX resume templates',
+      name: 'CVset LaTeX CV and resume templates',
       numberOfItems: TEMPLATE_IDS.length,
       itemListOrder: 'https://schema.org/ItemListUnordered',
       itemListElement: TEMPLATE_IDS.map((id, i) => ({
         '@type': 'ListItem',
         position: i + 1,
-        name: `${TEMPLATE_NAMES[id]} LaTeX resume template`,
+        name: `${TEMPLATE_NAMES[id]} LaTeX CV template`,
+        url: `${SITE_URL}#${TEMPLATE_DESCRIPTIONS[id].slug}`,
         image: `${HOME_URL}templates/previews/${id}.png`
       }))
     }
@@ -97,6 +99,28 @@ const Grid = styled.ul`
     height: auto;
     border-radius: 3px;
   }
+
+  li {
+    text-align: left;
+    scroll-margin-top: 1em;
+  }
+
+  h2 {
+    margin: 0.6em 0 0.3em;
+    font-size: 1.1em;
+    font-weight: 500;
+  }
+
+  p {
+    margin: 0;
+    font-size: 0.9em;
+  }
+`
+
+const SubTitle = styled.h2`
+  margin: 0;
+  font-size: 1.2em;
+  font-weight: 500;
 `
 
 export default function TemplatesPage() {
@@ -123,34 +147,42 @@ export default function TemplatesPage() {
       <Link href="/" aria-label="CVset home">
         <Logo scale={0.7} />
       </Link>
-      <Title>LaTeX resume templates</Title>
+      <Title>LaTeX CV and resume templates</Title>
       <p>
-        Every template is typeset with LaTeX and downloads as a PDF. You can
-        switch templates at any time in the editor without retyping anything.
+        Pick a LaTeX template for your CV (curriculum vitae) or resume, fill in
+        a form and download the PDF. You can switch templates at any time in the
+        editor without retyping anything.
       </p>
       <p>
-        They include LaTeX versions of popular resumes such as Awesome-CV,
-        Deedy, moderncv and McDowell CV, and of the JSON Resume themes Pro,
-        Harvard Classic and Jake Technical.
+        The {TEMPLATE_IDS.length} templates include LaTeX versions of popular
+        CVs such as Awesome-CV, Deedy, moderncv and McDowell CV, and of the JSON
+        Resume themes Pro, Harvard Classic and Jake Technical.
       </p>
       <EditorLink>Open the Editor</EditorLink>
       <Grid>
         {TEMPLATE_IDS.map((id, i) => (
-          <li key={id}>
+          <li key={id} id={TEMPLATE_DESCRIPTIONS[id].slug}>
             <Image
               src={`/templates/previews/${id}.png`}
-              alt={`${TEMPLATE_NAMES[id]} LaTeX resume template preview`}
+              alt={`${TEMPLATE_NAMES[id]} LaTeX CV template preview`}
               width={1700}
               height={2200}
               sizes="(max-width: 520px) 100vw, 260px"
               // LCP element on mobile
               priority={i === 0}
             />
-            <div>{TEMPLATE_NAMES[id]}</div>
+            <h2>{TEMPLATE_NAMES[id]}</h2>
+            <p>{TEMPLATE_DESCRIPTIONS[id].text}</p>
           </li>
         ))}
       </Grid>
-      <EditorLink>Make a Resume</EditorLink>
+      <SubTitle>Get the LaTeX source</SubTitle>
+      <p>
+        The editor also downloads your CV as a .zip file with the .tex file and
+        the class files and fonts that the template needs. Use it to keep
+        editing your CV by hand, for example in Overleaf.
+      </p>
+      <EditorLink>Make a CV</EditorLink>
     </Main>
   )
 }

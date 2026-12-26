@@ -124,7 +124,8 @@ const Facts = styled.ul`
 `
 
 const SITE_URL = 'https://pavith.runs-on.dev/'
-const DESCRIPTION = `Free LaTeX resume builder with ${TEMPLATE_IDS.length} templates. Fill in a form and download a text-based PDF. No sign-up; your draft stays in your browser. JSON Resume import and export.`
+const TITLE = 'Free LaTeX CV & Resume Builder, No Sign-Up - CVset'
+const DESCRIPTION = `Free LaTeX CV and resume builder with ${TEMPLATE_IDS.length} templates. Fill in a form, download a PDF or the LaTeX source. No sign-up; your draft stays in your browser.`
 
 const AUTHOR_ID = `${SITE_URL}#author`
 
@@ -217,12 +218,12 @@ export default function Home() {
   return (
     <Wrapper>
       <Head>
-        <title>CVset - Free LaTeX Resume Builder, Download as PDF</title>
+        <title>{TITLE}</title>
         <meta name="description" content={DESCRIPTION} />
         <link rel="canonical" href={SITE_URL} />
         <meta property="og:type" content="website" />
         <meta property="og:site_name" content="CVset" />
-        <meta property="og:title" content="CVset - LaTeX Resume Builder" />
+        <meta property="og:title" content={TITLE} />
         <meta property="og:description" content={DESCRIPTION} />
         <meta property="og:url" content={SITE_URL} />
         <meta property="og:image" content={`${SITE_URL}og.png`} />
@@ -236,11 +237,11 @@ export default function Home() {
       </Head>
       <Main>
         <Logo marginBottom="0.5em" />
-        <Title>LaTeX resume builder</Title>
+        <Title>LaTeX CV and resume builder</Title>
         <Intro>
-          Fill in a form, pick a LaTeX template and download a typeset PDF
-          resume. Your draft is saved in your browser; import or export it as
-          JSON Resume.
+          Fill in a form, pick a LaTeX template and download your CV or resume
+          as a typeset PDF. Your draft is saved in your browser; import or
+          export it as JSON Resume.
         </Intro>
         <PrimaryButton onClick={startNewSession}>Make New Resume</PrimaryButton>
         {hasSession && (
@@ -265,7 +266,8 @@ export default function Home() {
           <li>
             <strong>{TEMPLATE_IDS.length} LaTeX templates</strong>, including
             Awesome-CV, Deedy, moderncv and Jake Technical. Switch at any time
-            without retyping. <Link href="/templates">See all templates</Link>.
+            without retyping.{' '}
+            <Link href="/templates">See all LaTeX CV templates</Link>.
           </li>
           <li>
             <strong>Text-based PDF.</strong> LaTeX typesets the resume, so the

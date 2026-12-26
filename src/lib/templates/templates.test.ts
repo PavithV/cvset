@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import getTemplateData, { TEMPLATE_IDS, TEMPLATE_NAMES } from '.'
+import { TEMPLATE_DESCRIPTIONS } from './descriptions'
 import { DEFAULT_SECTIONS, normalizeResume } from '../sanitize'
 import { FormValues } from '../../types'
 
@@ -157,4 +158,14 @@ test('every template has a display name', () => {
   for (const id of TEMPLATE_IDS) {
     assert.ok(TEMPLATE_NAMES[id], `template ${id} has no name`)
   }
+})
+
+test('every template has a description and a unique anchor', () => {
+  const slugs = TEMPLATE_IDS.map((id) => {
+    const description = TEMPLATE_DESCRIPTIONS[id]
+    assert.ok(description?.text, `template ${id} has no description`)
+    assert.match(description.slug, /^[a-z0-9]+(-[a-z0-9]+)*$/)
+    return description.slug
+  })
+  assert.equal(new Set(slugs).size, slugs.length)
 })
