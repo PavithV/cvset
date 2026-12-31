@@ -19,13 +19,14 @@
     "archiver": "^5.3.1",
     "common-tags": "^1.8.2",
     "jotai": "^1.7.0",
-    "next": "^13.5.4",
+    "next": "^15.5.31",
+    "pdfjs-dist": "4.8.69",
     "polished": "^4.2.2",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
     "react-hook-form": "^7.31.3",
     "react-icons": "^4.4.0",
-    "react-pdf": "^5.7.2",
+    "react-pdf": "^9.2.1",
     "styled-components": "^5.3.3",
     "styled-reset": "^4.4.1"
   },
@@ -34,18 +35,20 @@
     "@types/common-tags": "^1.8.1",
     "@types/node": "16.11.12",
     "@types/react": "17.0.37",
-    "@types/react-pdf": "^5.0.9",
     "@types/styled-components": "^5.1.17",
     "@typescript-eslint/eslint-plugin": "^5.6.0",
     "@typescript-eslint/parser": "^5.6.0",
-    "eslint": "^7.32.0",
-    "eslint-config-next": "^13.4.7",
+    "eslint": "^8.57.1",
+    "eslint-config-next": "^15.5.31",
     "eslint-plugin-import": "^2.25.3",
     "eslint-plugin-react": "^7.27.1",
     "eslint-plugin-react-hooks": "^4.3.0",
     "prettier": "2.7.1",
     "tsx": "^4.23.15",
-    "typescript": "4.5.3"
+    "typescript": "~5.1.6"
+  },
+  "overrides": {
+    "postcss": "^8.5.23"
   },
   "prettier": {
     "semi": false,

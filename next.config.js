@@ -3,7 +3,6 @@
 /** @type {import('next').NextConfig} **/
 const NextConfig = {
   reactStrictMode: true,
-  swcMinify: true,
   // AVIF is about 20-30 % smaller than WebP for the template previews
   images: {
     formats: ['image/avif', 'image/webp']
@@ -24,10 +23,14 @@ const NextConfig = {
     styledComponents: true
   },
   // Ship template files with the zip API route on serverless hosts (Vercel)
-  experimental: {
-    outputFileTracingIncludes: {
-      '/api/generate-source': ['./public/templates/**']
-    }
+  outputFileTracingIncludes: {
+    '/api/generate-source': ['./public/templates/**']
+  },
+  webpack(config) {
+    // The default pdf.js build needs Promise.withResolvers, which older
+    // browsers lack (e.g. Safari before 17.4). The legacy build has polyfills.
+    config.resolve.alias['pdfjs-dist$'] = 'pdfjs-dist/legacy/build/pdf.mjs'
+    return config
   }
 }
 

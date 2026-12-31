@@ -1,14 +1,18 @@
 import { useAtom } from 'jotai'
 import { useState, useCallback } from 'react'
 import { pdfjs, Document, Page } from 'react-pdf'
-import type { PDFDocumentProxy } from 'pdfjs-dist/types/src/display/api'
+import type { PDFDocumentProxy } from 'pdfjs-dist'
 import styled from 'styled-components'
 import { MdFileDownload } from 'react-icons/md'
 import { resumeAtom } from '../../atoms/resume'
 import { colors, media } from '../../theme'
 
-const workerSrc = `//cdnjs.cloudflare.com/ajax/libs/pdf.js/${pdfjs.version}/pdf.worker.js`
-pdfjs.GlobalWorkerOptions.workerSrc = workerSrc
+// Must be the same version and build as the pdfjs-dist alias in next.config.js.
+// Next fails to resolve the ESM worker by package name, hence the relative path.
+pdfjs.GlobalWorkerOptions.workerSrc = new URL(
+  '../../../node_modules/pdfjs-dist/legacy/build/pdf.worker.min.mjs',
+  import.meta.url
+).toString()
 
 const Output = styled.output`
   grid-area: preview;

@@ -101,6 +101,7 @@ Danach `pdftoppm -r 70 -png tN.pdf pN` und die Bilder ansehen.
 
 - Einige Dateien in `public/templates/` haben **CRLF**-Zeilenenden (z. B. `template6/minimal-resume.sty`). Beim Bearbeiten erhalten, sonst wird die ganze Datei als geändert angezeigt.
 - Prettier prüft nur `src/` (`compiler/server.js` trotzdem mit `npx prettier --write compiler/server.js` formatieren).
-- `templates.test.ts` ist aus `tsconfig` ausgenommen (TS 4.5 kennt `node:test` nicht).
+- `templates.test.ts` ist aus `tsconfig` ausgenommen (die alten `@types/node` 16 kennen `node:test` nicht).
+- **Abhängigkeiten** (2026-12-31, alle 99 Dependabot-Meldungen behoben): Next 15 statt 16, damit React 18 und `next lint` bleiben. `overrides` hebt das `postcss` an, das Next fest mitbringt. `pdfjs-dist` steht mit exakter Version in `package.json` und muss zu `react-pdf` passen (`npm ls pdfjs-dist` darf nur eine Version zeigen). `next.config.js` leitet auf den Legacy-Build von pdf.js um (Polyfills für ältere Browser), der Worker in `Preview.tsx` kommt aus demselben Build und nicht mehr von cdnjs. TypeScript bleibt unter 5.2, solange `@typescript-eslint` 5 im Einsatz ist.
 - Lokal installiertes TeX Live (Ubuntu) ≠ Docker-Image (Debian Bookworm, TeX Live 2022). Für verlässliche Ergebnisse über den Container kompilieren.
 - Im Docker-Image fehlte anfangs `cm-super` → pdflatex-Templates bekamen Bitmap-Schriften. Ist jetzt drin.
